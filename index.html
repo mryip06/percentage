@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentages in Daily Life Quiz & Exercise</title>
+  
+  <!-- KaTeX CSS & JS Setup -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="initKaTeX();"></script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 36px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-size: 1.85rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Start Screen */
+    #start-screen {
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .selector-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .select-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .select-box label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .styled-select {
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background-color: #fff;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .styled-select:focus {
+      border-color: var(--primary);
+    }
+
+    .start-btn {
+      padding: 14px 36px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: var(--success);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .start-btn:hover {
+      background-color: var(--success-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Quiz Screen */
+    #quiz-screen {
+      display: none;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f1f5f9;
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    #timer-display {
+      color: var(--danger);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Score Banner */
+    #score-banner {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .grade-good { background-color: #dcfce7; color: #15803d; border: 2px solid #86efac; }
+    .grade-nice { background-color: #e0f2fe; color: #0369a1; border: 2px solid #7dd3fc; }
+    .grade-ok { background-color: #fef9c3; color: #a16207; border: 2px solid #fde047; }
+    .grade-tryagain { background-color: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
+
+    .score-summary-text {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      font-weight: normal;
+    }
+
+    .restart-btn {
+      margin-top: 16px;
+      padding: 10px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #fff;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .restart-btn:hover {
+      background-color: #0f172a;
+      color: #fff;
+    }
+
+    /* Question Cards */
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+      background-color: #fff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .scenario-header {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-weight: 500;
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    .subpart-card {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .subpart-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .answer-input {
+      padding: 9px 14px;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+      width: 170px;
+      transition: border-color 0.2s;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .answer-input:disabled {
+      background-color: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .check-btn {
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: #0284c7;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .check-btn:hover {
+      background-color: #0369a1;
+    }
+
+    .check-btn:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      min-height: 22px;
+    }
+
+    .feedback.correct {
+      color: var(--success);
+    }
+
+    .feedback.incorrect {
+      color: var(--danger);
+    }
+
+    .steps {
+      display: none;
+      background-color: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      margin-top: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .main-submit-container {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .main-submit-btn {
+      padding: 14px 40px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .main-submit-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .main-submit-btn:disabled {
+      background-color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 24px 16px; }
+      .input-row { flex-direction: column; align-items: stretch; }
+      .answer-input { width: 100%; }
+      .check-btn { width: 100%; }
+      .quiz-header { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="app-title">日常生活中的百分數</h1>
+  <div class="subtitle" id="app-topic">主題：百分數的應用、折扣、盈虧及增減 (Topic: Percentages in Daily Life)</div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="selector-group">
+      <div class="select-box">
+        <label for="lang-select" id="label-lang">選擇語言 (Language):</label>
+        <select id="lang-select" class="styled-select" onchange="changeLanguage(this.value)">
+          <option value="zh" selected>繁體中文 (Traditional Chinese)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="select-box">
+        <label for="mode-select" id="label-mode">選擇模式 (Mode):</label>
+        <select id="mode-select" class="styled-select" onchange="changeMode(this.value)">
+          <option value="quiz" selected>測驗模式 (Quiz Mode)</option>
+          <option value="exercise">練習模式 (Exercise Mode)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="start-btn" id="start-btn" onclick="startQuiz()">開始測驗 (Start)</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen">
+    <div class="quiz-header">
+      <div id="progress-container"><span id="progress-label">已回答</span>: <span id="progress-text">0 / 40</span></div>
+      <div id="timer-display">時間: 0秒</div>
+    </div>
+
+    <!-- Final Grade Banner -->
+    <div id="score-banner">
+      <div id="grade-title"></div>
+      <div class="score-summary-text" id="score-text"></div>
+      <button class="restart-btn" id="restart-btn" onclick="resetQuiz()">重新挑戰 ??</button>
+    </div>
+
+    <!-- QUESTIONS LIST -->
+    <div id="questions-container">
+      <!-- Generated via JavaScript for Dynamic KaTeX & Translations -->
+    </div>
+
+    <!-- Bulk Submit Container for Quiz Mode -->
+    <div class="main-submit-container" id="quiz-submit-box">
+      <button id="submit-quiz-btn" class="main-submit-btn" onclick="submitQuiz()">交卷及查看成績</button>
+    </div>
+
+    <!-- Finish Container for Exercise Mode -->
+    <div class="main-submit-container" id="exercise-submit-box" style="display: none;">
+      <button id="finish-btn" class="main-submit-btn" onclick="finishExercise()" disabled>完成練習及計算成績</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Secure Quiz Answers Dictionary
+  const quizAnswers = {
+    "1": "32",
+    "2": "3600",
+    "3": "12.5",
+    "4": "2",
+    "5": "55.2",
+    "6": "200000",
+    "7": "71.4",
+    "8": "0",
+    "9": "4000",
+    "10": "247000",
+    "11a": "2800",
+    "11b": "2380",
+    "11c": "19",
+    "12a": "1680",
+    "12b": "1428",
+    "12c": "-4.8",
+    "13a": "25",
+    "13b": "480",
+    "13c": "20",
+    "14a": "5610000",
+    "14b": "6.5",
+    "14c": "6732000",
+    "15a": "20",
+    "15b": "320000",
+    "15c": "256000",
+    "16a": "408",
+    "16b": "420",
+    "16c": "48",
+    "17a": "549",
+    "17b": "467",
+    "17c": "27.45",
+    "18a": "1320",
+    "18b": "1020",
+    "18c": "1140",
+    "19a": "530",
+    "19b": "21000",
+    "19c": "552",
+    "20a": "16000",
+    "20b": "16800",
+    "20c": "6400"
+  };
+
+  const scorableIds = Object.keys(quizAnswers);
+  const totalScorables = scorableIds.length;
+
+  let currentLang = "zh";
+  let currentMode = "quiz";
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  let score = 0;
+  let answeredSet = new Set();
+
+  // Bilingual Translation Dictionary
+  const translations = {
+    zh: {
+      appTitle: "日常生活中的百分數",
+      appTopic: "主題：百分數的應用、折扣、盈虧及增減",
+      labelLang: "選擇語言:",
+      labelMode: "選擇模式:",
+      startBtn: "開始測驗 (Start)",
+      progressLabel: "進度",
+      timeLabel: "時間",
+      secLabel: "秒",
+      inputPlaceholder: "輸入你的答案",
+      submitSingleBtn: "提交答案",
+      submitQuizBtn: "交卷及查看成績",
+      finishBtn: "完成練習及計算成績",
+      restartBtn: "重新挑戰 ??",
+      correctText: "? 正確！(+1 分)",
+      incorrectText: "? 錯誤。正確答案是: ",
+      grades: {
+        good: "優秀 (Good) ??",
+        nice: "很好 (Nice) ??",
+        ok: "一般 (OK) ??",
+        tryAgain: "再試一次 (Try Again) ??"
+      },
+      scoreText: "你的得分為 {score} / {total}（正確率：{pct}%），共用時 {time} 秒。"
+    },
+    en: {
+      appTitle: "Percentages in Daily Life",
+      appTopic: "Topic: Applications of Percentages, Discounts, Profit/Loss & Growth",
+      labelLang: "Language:",
+      labelMode: "Mode:",
+      startBtn: "Start Quiz",
+      progressLabel: "Progress",
+      timeLabel: "Time",
+      secLabel: "s",
+      inputPlaceholder: "Enter your answer",
+      submitSingleBtn: "Submit",
+      submitQuizBtn: "Submit Quiz & Get Grade",
+      finishBtn: "Complete Exercise & Grade",
+      restartBtn: "Restart Quiz ??",
+      correctText: "? Correct! (+1 mark)",
+      incorrectText: "? Incorrect. The correct answer is: ",
+      grades: {
+        good: "Good ??",
+        nice: "Nice ??",
+        ok: "OK ??",
+        tryAgain: "Try Again ??"
+      },
+      scoreText: "Your score is {score} / {total} ({pct}%), time elapsed: {time}s."
+    }
+  };
+
+  // Structured Question Database (Bilingual + LaTeX)
+  const questionsData = [
+    // Short Questions 1 to 10
+    {
+      id: "1",
+      type: "short",
+      qZH: "一件冬季大衣的標價是 $1,250，現以 $850 售出。求折扣百分率 (以 % 為單位)。",
+      qEN: "The marked price of a winter coat is $1,250, and it is sold for $850. Find the discount percentage (in %).",
+      stepsZH: "1. 折扣 = $\$1,250 - \$850 = \$400$<br>2. 折扣百分率 = $\\frac{400}{1250} \\times 100\\% = 32\\%$",
+      stepsEN: "1. $\\text{Discount} = \\$1,250 - \\$850 = \\$400$<br>2. $\\text{Discount percentage} = \\frac{400}{1250} \\times 100\\% = 32\\%$"
+    },
+    {
+      id: "2",
+      type: "short",
+      qZH: "一部手提電話以 $4,680 售出，獲利 30%。求該手提電話的成本 (以 \\$ 為單位)。",
+      qEN: "A smartphone is sold for $4,680 at a profit of 30%. Find the cost price of the smartphone (in \\$).",
+      stepsZH: "1. 設成本為 $\\$C$。售價 = $C \\times (1 + 30\\%) = 1.3C$<br>2. $1.3C = 4680 \\implies C = \\frac{4680}{1.3} = 3600$<br>3. 成本為 $\$3,600$",
+      stepsEN: "1. Let cost be $\\$C$. $\\text{Selling price} = C \\times (1 + 30\\%) = 1.3C$<br>2. $1.3C = 4680 \\implies C = \\frac{4680}{1.3} = 3600$<br>3. $\\text{Cost price} = \\$3,600$"
+    },
+    {
+      id: "3",
+      type: "short",
+      qZH: "一隻手錶的成本為 $2,400。店主先加價 25% 作為標價，其後以七折 (即 30% 折扣) 售出。求整體的虧蝕百分率 (以 % 為單位)。",
+      qEN: "A watch has a cost of $2,400. It is marked up by 25% and then sold at a discount of 30%. Find the overall loss percentage (in %).",
+      stepsZH: "1. 標價 = $\$2,400 \\times (1 + 25\\%) = \\$3,000$<br>2. 售價 = $\$3,000 \\times (1 - 30\\%) = \\$2,100$<br>3. 虧蝕 = $\$2,400 - \\$2,100 = \\$300$<br>4. 虧蝕百分率 = $\\frac{300}{2400} \\times 100\\% = 12.5\\%$",
+      stepsEN: "1. $\\text{Marked price} = \\$2,400 \\times 1.25 = \\$3,000$<br>2. $\\text{Selling price} = \\$3,000 \\times 0.70 = \\$2,100$<br>3. $\\text{Loss} = \\$2,400 - \\$2,100 = \\$300$<br>4. $\\text{Loss percentage} = \\frac{300}{2400} \\times 100\\% = 12.5\\%$"
+    },
+    {
+      id: "4",
+      type: "short",
+      qZH: "某科技公司的股價在第一週上升了 20%，隨後在第二週下跌了 15%。求股價在該兩週內的整體百分數增減 (以 % 為單位，例如上升 2% 輸入 2)。",
+      qEN: "The share price of a tech company rose by 20% in the first week, and then dropped by 15% in the second week. Find the overall percentage change (in %, e.g., enter 2 for +2%).",
+      stepsZH: "1. 設原本股價為 $P$。<br>2. 兩週後的股價 = $P \\times (1 + 20\\%) \\times (1 - 15\\%) = P \\times 1.20 \\times 0.85 = 1.02P$<br>3. 整體百分數增減 = $(1.02 - 1) \\times 100\\% = +2\\%$",
+      stepsEN: "1. Let original share price be $P$.<br>2. Price after 2 weeks = $P \\times 1.20 \\times 0.85 = 1.02P$<br>3. $\\text{Overall change} = (1.02 - 1) \\times 100\\% = +2\\%$"
+    },
+    {
+      id: "5",
+      type: "short",
+      qZH: "阿倫在測驗一取得 60 分。在測驗二，他的得分上升了 15%。在測驗三，他的得分比測驗二下跌了 20%。求他測驗三的得分。",
+      qEN: "In Test 1, Alan scored 60 marks. In Test 2, his score increased by 15%. In Test 3, his score decreased by 20% compared to Test 2. Find his score in Test 3.",
+      stepsZH: "1. 測驗二得分 = $60 \\times (1 + 15\\%) = 60 \\times 1.15 = 69$ 分<br>2. 測驗三得分 = $69 \\times (1 - 20\\%) = 69 \\times 0.80 = 55.2$ 分",
+      stepsEN: "1. $\\text{Test 2 score} = 60 \\times 1.15 = 69$<br>2. $\\text{Test 3 score} = 69 \\times (1 - 0.20) = 55.2$"
+    },
+    {
+      id: "6",
+      type: "short",
+      qZH: "一部商業咖啡機的價值每年以固定比率 12% 折舊。若 2 年後該咖啡機的價值是 $154,880，求它最初的購買價格 (以 \\$ 為單位)。",
+      qEN: "A commercial coffee machine depreciates at a constant annual rate of 12%. If its value after 2 years is $154,880, find its original purchase price (in \\$).",
+      stepsZH: "1. 設原本價格為 $\\$P$。<br>2. 2 年後的價值 = $P \\times (1 - 12\\%)^2 = P \\times (0.88)^2 = 0.7744P$<br>3. $0.7744P = 154880 \\implies P = \\frac{154880}{0.7744} = 200000$<br>4. 最初購買價格為 $\$200,000$",
+      stepsEN: "1. Let original price be $\\$P$.<br>2. $\\text{Value after 2 years} = P \\times (1 - 0.12)^2 = 0.7744P$<br>3. $0.7744P = 154880 \\implies P = \\frac{154880}{0.7744} = 200000$<br>4. $\\text{Original purchase price} = \\$200,000$"
+    },
+    {
+      id: "7",
+      type: "short",
+      qZH: "胖胖原本體重 80 kg。節食後他減輕了 15%，但其後體重又回升了 5%。求他最終的體重 (以 kg 為單位)。",
+      qEN: "Fat-Fat was 80 kg. He lost 15% of his weight after dieting, but then gained 5% back. Find his final weight (in kg).",
+      stepsZH: "1. 節食後的體重 = $80 \\times (1 - 15\\%) = 80 \\times 0.85 = 68\\text{ kg}$<br>2. 回升後的體重 = $68 \\times (1 + 5\\%) = 68 \\times 1.05 = 71.4\\text{ kg}$",
+      stepsEN: "1. $\\text{Weight after dieting} = 80 \\times 0.85 = 68\\text{ kg}$<br>2. $\\text{Final weight} = 68 \\times 1.05 = 71.4\\text{ kg}$"
+    },
+    {
+      id: "8",
+      type: "short",
+      qZH: "2A 班原本有 40 名學生。學期中途有 5% 的學生轉校離開，其後又有 2 名新學生轉入該班。求該班學生人數的淨百分數增減 (以 % 為單位，若不變請輸入 0)。",
+      qEN: "Class 2A originally had 40 students. During the term, 5% of the students transferred out, and then 2 new students transferred in. Find the net percentage change in students (in %, enter 0 if unchanged).",
+      stepsZH: "1. 轉校離校人數 = $40 \\times 5\\% = 2$ 人<br>2. 轉出後人數 = $40 - 2 = 38$ 人<br>3. 轉入 2 人後的新人數 = $38 + 2 = 40$ 人<br>4. 淨百分數增減 = $\\frac{40 - 40}{40} \\times 100\\% = 0\\%$",
+      stepsEN: "1. $\\text{Students transferred out} = 40 \\times 5\\% = 2$<br>2. $\\text{Remaining students} = 40 - 2 = 38$<br>3. $\\text{Final number of students} = 38 + 2 = 40$<br>4. $\\text{Net percentage change} = \\frac{40 - 40}{40} \\times 100\\% = 0\\%$"
+    },
+    {
+      id: "9",
+      type: "short",
+      qZH: "一部手提電話的最大電池健康容量在過去一年退化了 18%。若它目前的電池容量是 3,280 mAh，求其原裝出廠時的電池容量 (以 mAh 為單位)。",
+      qEN: "A smartphone's maximum battery capacity has degraded by 18% over the past year. If its current capacity is 3,280 mAh, find its original battery capacity (in mAh).",
+      stepsZH: "1. 設原裝容量為 $C\\text{ mAh}$。<br>2. 退化後容量 = $C \\times (1 - 18\\%) = 0.82C$<br>3. $0.82C = 3280 \\implies C = \\frac{3280}{0.82} = 4000$<br>4. 原裝容量為 $4,000\\text{ mAh}$",
+      stepsEN: "1. Let original capacity be $C\\text{ mAh}$.<br>2. $\\text{Degraded capacity} = C \\times (1 - 0.18) = 0.82C$<br>3. $0.82C = 3280 \\implies C = \\frac{3280}{0.82} = 4000$<br>4. $\\text{Original capacity} = 4,000\\text{ mAh}$"
+    },
+    {
+      id: "10",
+      type: "short",
+      qZH: "麗江小城在 2021 年底有人口 250,000 人。人口在 2022 年增加了 4%，而在 2023 年減少了 5%。求該城市在 2023 年底的人口數量。",
+      qEN: "A town had a population of 250,000 at the end of 2021. The population increased by 4% in 2022 and decreased by 5% in 2023. Find the population at the end of 2023.",
+      stepsZH: "1. 2022 年底人口 = $250,000 \\times (1 + 4\\%) = 260,000$ 人<br>2. 2023 年底人口 = $260,000 \\times (1 - 5\\%) = 260,000 \\times 0.95 = 247,000$ 人",
+      stepsEN: "1. $\\text{Population at end of 2022} = 250,000 \\times 1.04 = 260,000$<br>2. $\\text{Population at end of 2023} = 260,000 \\times 0.95 = 247,000$"
+    },
+
+    // Structural Questions 11 to 20
+    {
+      id: "11",
+      type: "structural",
+      scenarioZH: "一家電器店購入一批藍牙耳機，每個耳機的成本為 $2,000。",
+      scenarioEN: "An electronics shop purchased a batch of Bluetooth earphones at a cost of $2,000 each.",
+      parts: [
+        {
+          key: "11a",
+          qZH: "(a) 店主將該耳機的標價定為成本加上 40%。求耳機的標價 (以 \\$ 為單位)。",
+          qEN: "(a) The marked price is set at 40% above the cost price. Find the marked price (in \\$).",
+          stepsZH: "標價 = $\$2,000 \\times (1 + 40\\%) = \\$2,800$",
+          stepsEN: "$\\text{Marked price} = \\$2,000 \\times 1.40 = \\$2,800$"
+        },
+        {
+          key: "11b",
+          qZH: "(b) 在節日特賣期間，店主以八五折 (即 15% 折扣) 售出該耳機。求售價 (以 \\$ 為單位)。",
+          qEN: "(b) During a festival sale, the earphone is sold at a discount of 15%. Find the selling price (in \\$).",
+          stepsZH: "售價 = $\$2,800 \\times (1 - 15\\%) = \\$2,800 \\times 0.85 = \\$2,380$",
+          stepsEN: "$\\text{Selling price} = \\$2,800 \\times 0.85 = \\$2,380$"
+        },
+        {
+          key: "11c",
+          qZH: "(c) 求該耳機售出後的實際盈利百分率 (以 % 為單位)。",
+          qEN: "(c) Find the actual profit percentage earned on the earphone (in %).",
+          stepsZH: "盈利 = $\$2,380 - \\$2,000 = \\$380$。<br>盈利百分率 = $\\frac{380}{2000} \\times 100\\% = 19\\%$",
+          stepsEN: "$\\text{Profit} = \\$2,380 - \\$2,000 = \\$380$.<br>$\\text{Profit percentage} = \\frac{380}{2000} \\times 100\\% = 19\\%$"
+        }
+      ]
+    },
+    {
+      id: "12",
+      type: "structural",
+      scenarioZH: "社區體育中心記錄了健身室在十月份的使用人次為 1,500 人次。",
+      scenarioEN: "A community sports center recorded 1,500 gym visits in October.",
+      parts: [
+        {
+          key: "12a",
+          qZH: "(a) 十一月份的健身室使用人次比十月份增加了 12%。求十一月份的使用人次。",
+          qEN: "(a) In November, gym visits increased by 12% compared to October. Find the visits in November.",
+          stepsZH: "十一月份人次 = $1,500 \\times (1 + 12\\%) = 1,500 \\times 1.12 = 1,680$ 人次",
+          stepsEN: "$\\text{November visits} = 1,500 \\times 1.12 = 1,680$"
+        },
+        {
+          key: "12b",
+          qZH: "(b) 十二月份的使用人次比十一月份減少了 15%。求十二月份的使用人次。",
+          qEN: "(b) In December, gym visits decreased by 15% compared to November. Find the visits in December.",
+          stepsZH: "十二月份人次 = $1,680 \\times (1 - 15\\%) = 1,680 \\times 0.85 = 1,428$ 人次",
+          stepsEN: "$\\text{December visits} = 1,680 \\times 0.85 = 1,428$"
+        },
+        {
+          key: "12c",
+          qZH: "(c) 求由十月份至十二月份，健身室使用人次的整體百分數增減 (以 % 為單位，減少請輸入負數，例如 -4.8)。",
+          qEN: "(c) Find the overall percentage change in gym visits from October to December (in %, enter negative for decrease, e.g., -4.8).",
+          stepsZH: "增減百分數 = $\\frac{1428 - 1500}{1500} \\times 100\\% = \\frac{-72}{1500} \\times 100\\% = -4.8\\%$",
+          stepsEN: "$\\text{Overall percentage change} = \\frac{1428 - 1500}{1500} \\times 100\\% = -4.8\\%$"
+        }
+      ]
+    },
+    {
+      id: "13",
+      type: "structural",
+      scenarioZH: "超級市場對兩款優質咖啡豆推出促銷優惠：品牌 A 每罐標價 $200，設有「買三送一」優惠；品牌 B 每罐標價 $160，全單享有七五折 (即 25% 折扣)。",
+      scenarioEN: "A supermarket promotes two premium coffee bean brands: Brand A has a marked price of $200 per tin with a 'Buy 3 get 1 free' offer; Brand B has a marked price of $160 per tin with a 25% discount on all tins.",
+      parts: [
+        {
+          key: "13a",
+          qZH: "(a) 若美欣購買 4 罐品牌 A 咖啡豆，求她獲得的實際折扣百分率 (以 % 為單位)。",
+          qEN: "(a) If Maxine buys 4 tins of Brand A, find the effective discount percentage (in %).",
+          stepsZH: "原價 4 罐 = $4 \\times \\$200 = \\$800$。<br>只須付 3 罐款項 = $3 \\times \\$200 = \\$600$。<br>折扣 = $\\$200$。折扣百分率 = $\\frac{200}{800} \\times 100\\% = 25\\%$",
+          stepsEN: "Original 4 tins = $4 \\times \\$200 = \\$800$.<br>Pays for 3 tins = $3 \\times \\$200 = \\$600$.<br>$\\text{Discount %} = \\frac{200}{800} \\times 100\\% = 25\\%$"
+        },
+        {
+          key: "13b",
+          qZH: "(b) 若她購買 4 罐品牌 B 咖啡豆，求她共須付款多少 (以 \\$ 為單位)。",
+          qEN: "(b) If she buys 4 tins of Brand B, find her total payment (in \\$).",
+          stepsZH: "款項 = $4 \\times \\$160 \\times (1 - 25\\%) = \\$640 \\times 0.75 = \\$480$",
+          stepsEN: "$\\text{Total payment} = 4 \\times \\$160 \\times 0.75 = \\$480$"
+        },
+        {
+          key: "13c",
+          qZH: "(c) 購買 4 罐咖啡豆時，品牌 B 的總付款比品牌 A 的總付款便宜百分之幾？ (以 % 為單位)",
+          qEN: "(c) For 4 tins, by what percentage is the total cost of Brand B cheaper than Brand A? (in %)",
+          stepsZH: "便宜百分率 = $\\frac{600 - 480}{600} \\times 100\\% = \\frac{120}{600} \\times 100\\% = 20\\%$",
+          stepsEN: "$\\text{Percentage cheaper} = \\frac{600 - 480}{600} \\times 100\\% = 20\\%$"
+        }
+      ]
+    },
+    {
+      id: "14",
+      type: "structural",
+      scenarioZH: "陳先生在 2021 年初以 $6,000,000 購入一個住宅單位。",
+      scenarioEN: "Mr. Chan purchased a residential flat for $6,000,000 in early 2021.",
+      parts: [
+        {
+          key: "14a",
+          qZH: "(a) 該物業在 2022 年升值了 10%，但在 2023 年因市況調整下跌了 15%。求該單位在 2023 年底的估值 (以 \\$ 為單位)。",
+          qEN: "(a) The flat appreciated by 10% in 2022, but dropped by 15% in 2023. Find the flat's value at the end of 2023 (in \\$).",
+          stepsZH: "估值 = $\$6,000,000 \\times 1.10 \\times 0.85 = \\$5,610,000$",
+          stepsEN: "$\\text{Value} = \\$6,000,000 \\times 1.10 \\times 0.85 = \\$5,610,000$"
+        },
+        {
+          key: "14b",
+          qZH: "(b) 求該單位由 2021 年初至 2023 年底的整體虧蝕百分率 (以 % 為單位)。",
+          qEN: "(b) Find the overall percentage loss of the flat from early 2021 to the end of 2023 (in %).",
+          stepsZH: "乘數因子 = $1.10 \\times 0.85 = 0.935$。<br>虧蝕百分率 = $(1 - 0.935) \\times 100\\% = 6.5\\%$",
+          stepsEN: "$\\text{Multiplier} = 1.10 \\times 0.85 = 0.935$.<br>$\\text{Loss percentage} = (1 - 0.935) \\times 100\\% = 6.5\\%$"
+        },
+        {
+          key: "14c",
+          qZH: "(c) 在 2024 年，該單位估值由 2023 年底的水平回升了 20%。求該單位在 2024 年底的估值 (以 \\$ 為單位)。",
+          qEN: "(c) In 2024, the property value rebounded by 20% from its 2023 value. Find its value at the end of 2024 (in \\$).",
+          stepsZH: "2024 年底估值 = $\$5,610,000 \\times (1 + 20\\%) = \\$5,610,000 \\times 1.20 = \\$6,732,000$",
+          stepsEN: "$\\text{Value at end of 2024} = \\$5,610,000 \\times 1.20 = \\$6,732,000$"
+        }
+      ]
+    },
+    {
+      id: "15",
+      type: "structural",
+      scenarioZH: "一款新旗艦手提電話在推出後的第一季 (Q1) 售出 500,000 部，而第二季 (Q2) 售出 400,000 部。",
+      scenarioEN: "A new flagship smartphone sold 500,000 units in the first quarter (Q1) and 400,000 units in the second quarter (Q2).",
+      parts: [
+        {
+          key: "15a",
+          qZH: "(a) 求由 Q1 至 Q2 銷量減少的百分數 (以 % 為單位)。",
+          qEN: "(a) Find the percentage decrease in sales from Q1 to Q2 (in %).",
+          stepsZH: "減少百分數 = $\\frac{500,000 - 400,000}{500,000} \\times 100\\% = 20\\%$",
+          stepsEN: "$\\text{Percentage decrease} = \\frac{500,000 - 400,000}{500,000} \\times 100\\% = 20\\%$"
+        },
+        {
+          key: "15b",
+          qZH: "(b) 若每季銷量的衰減因子保持不變，求第三季 (Q3) 該手機賣出的數量。",
+          qEN: "(b) If the decay factor per quarter remains constant, find the number of units sold in Q3.",
+          stepsZH: "衰減因子 = $\\frac{400,000}{500,000} = 0.8$。<br>Q3 銷量 = $400,000 \\times 0.8 = 320,000$ 部",
+          stepsEN: "$\\text{Decay factor} = \\frac{400,000}{500,000} = 0.8$.<br>$\\text{Q3 sales} = 400,000 \\times 0.8 = 320,000$"
+        },
+        {
+          key: "15c",
+          qZH: "(c) 若衰減因子繼續保持不變，求第四季 (Q4) 賣出的數量。",
+          qEN: "(c) If the decay factor continues to remain constant, find the number of units sold in Q4.",
+          stepsZH: "Q4 銷量 = $320,000 \\times 0.8 = 256,000$ 部",
+          stepsEN: "$\\text{Q4 sales} = 320,000 \\times 0.8 = 256,000$"
+        }
+      ]
+    },
+    {
+      id: "16",
+      type: "structural",
+      scenarioZH: "主題樂園的標準入場門票正價為每張 $480。",
+      scenarioEN: "The standard admission ticket to a theme park has a regular price of $480 each.",
+      parts: [
+        {
+          key: "16a",
+          qZH: "(a) 經網上提早預訂可享「特早鳥」八五折 (即 15% 折扣)。求網上預訂每張門票的優惠價 (以 \\$ 為單位)。",
+          qEN: "(a) Booking online in advance offers an 'Early Bird' discount of 15%. Find the online ticket price (in \\$).",
+          stepsZH: "優惠價 = $\$480 \\times (1 - 15\\%) = \\$480 \\times 0.85 = \\$408$",
+          stepsEN: "$\\text{Early bird price} = \\$480 \\times 0.85 = \\$408$"
+        },
+        {
+          key: "16b",
+          qZH: "(b) 在現場售票處購買家庭套票：以正價購買 3 張門票，第 4 張可享半價。若一家四口購買家庭套票，求每張門票的平均價格 (以 \\$ 為單位)。",
+          qEN: "(b) Buying on-site offers a family package: buy 3 tickets at regular price and get the 4th ticket at half price. Find the average price per ticket for 4 tickets (in \\$).",
+          stepsZH: "4 張總花費 = $3 \\times \\$480 + \\$240 = \\$1,680$。<br>平均每張 = $\\frac{1680}{4} = \\$420$",
+          stepsEN: "Total for 4 tickets = $3 \\times \\$480 + \\$240 = \\$1,680$.<br>$\\text{Average price} = \\frac{1680}{4} = \\$420$"
+        },
+        {
+          key: "16c",
+          qZH: "(c) 一行 4 人購買 4 張網上「特早鳥」門票與在現場購買家庭套票相比，總共節省了多少元？ (以 \\$ 為單位)",
+          qEN: "(c) How much money (in \\$) is saved for 4 people by purchasing 4 'Early Bird' tickets online instead of buying the family package on-site?",
+          stepsZH: "網上 4 張總額 = $4 \\times \\$408 = \\$1,632$。<br>節省金額 = $\$1,680 - \\$1,632 = \\$48$",
+          stepsEN: "Online total = $4 \\times \\$408 = \\$1,632$.<br>$\\text{Savings} = \\$1,680 - \\$1,632 = \\$48$"
+        }
+      ]
+    },
+    {
+      id: "17",
+      type: "structural",
+      scenarioZH: "欣欣在跑步機上運動以消耗卡路里。昨天她運動消耗了 450 卡路里。",
+      scenarioEN: "Chloe runs on a treadmill to burn calories. Yesterday, she burned 450 calories during her workout.",
+      parts: [
+        {
+          key: "17a",
+          qZH: "(a) 今天她提升了運動強度，消耗的卡路里比昨天增加了 22%。求她今天消耗的卡路里數量。",
+          qEN: "(a) Today, she increased intensity and burned 22% more calories than yesterday. Find the calories burned today.",
+          stepsZH: "今天消耗 = $450 \\times (1 + 22\\%) = 450 \\times 1.22 = 549$ 卡路里",
+          stepsEN: "$\\text{Calories today} = 450 \\times 1.22 = 549$"
+        },
+        {
+          key: "17b",
+          qZH: "(b) 明天她計劃調整運動量，使消耗的卡路里比今天減少 15%。求她明天目標消耗的卡路里數量 (準確至最接近的整數)。",
+          qEN: "(b) Tomorrow, she plans to burn 15% fewer calories than today. Find her target calories for tomorrow (nearest whole number).",
+          stepsZH: "明天目標 = $549 \\times (1 - 15\\%) = 549 \\times 0.85 = 466.65 \\approx 467$ 卡路里",
+          stepsEN: "$\\text{Target calories} = 549 \\times 0.85 = 466.65 \\approx 467$"
+        },
+        {
+          key: "17c",
+          qZH: "(c) 若欣欣今天全日攝取的總熱量為 2,000 卡路里，求她今天跑步運動消耗的卡路里佔她全日攝取總熱量的百分數 (以 % 為單位)。",
+          qEN: "(c) If her total daily food intake today is 2,000 calories, find the percentage of today's calorie intake burned by her running workout (in %).",
+          stepsZH: "佔攝取熱量百分數 = $\\frac{549}{2000} \\times 100\\% = 27.45\\%$",
+          stepsEN: "$\\text{Percentage} = \\frac{549}{2000} \\times 100\\% = 27.45\\%$"
+        }
+      ]
+    },
+    {
+      id: "18",
+      type: "structural",
+      scenarioZH: "一個家庭在餐廳享用晚餐，點選菜式的原價總額為 $1,200。",
+      scenarioEN: "A family had dinner at a restaurant where the ordered food totaled $1,200 at standard menu prices.",
+      parts: [
+        {
+          key: "18a",
+          qZH: "(a) 該餐廳在食品原價基礎上收取 10% 加一服務費。在沒有任何優惠下，求帳單總額 (以 \\$ 為單位)。",
+          qEN: "(a) The restaurant charges a 10% service charge based on the original food total. Without discounts, find the total bill (in \\$).",
+          stepsZH: "帳單總額 = $\$1,200 \\times (1 + 10\\%) = \\$1,320$",
+          stepsEN: "$\\text{Total bill} = \\$1,200 \\times 1.10 = \\$1,320$"
+        },
+        {
+          key: "18b",
+          qZH: "(b) 作為 VIP 會員，該家庭享有菜式八五折 (即 15% 折扣)，但 10% 服務費仍以食品原價 $1,200 計算。求折扣後的食品價格 (以 \\$ 為單位)。",
+          qEN: "(b) As VIP members, they receive a 15% discount on food (service charge is still 10% of the original $1,200). Find the discounted food price (in \\$).",
+          stepsZH: "折扣後食品價 = $\$1,200 \\times (1 - 15\\%) = \\$1,200 \\times 0.85 = \\$1,020$",
+          stepsEN: "$\\text{Discounted food price} = \\$1,200 \\times 0.85 = \\$1,020$"
+        },
+        {
+          key: "18c",
+          qZH: "(c) 求該家庭最終須付款的總金額 (包括服務費，以 \\$ 為單位)。",
+          qEN: "(c) Find the final total payable amount (including the service charge, in \\$).",
+          stepsZH: "服務費 = $\$1,200 \\times 10\\% = \\$120$。<br>最終付款 = $\$1,020 + \\$120 = \\$1,140$",
+          stepsEN: "$\\text{Service charge} = \\$120$.<br>$\\text{Final total} = \\$1,020 + \\$120 = \\$1,140$"
+        }
+      ]
+    },
+    {
+      id: "19",
+      type: "structural",
+      scenarioZH: "假設每年的平均通脹率維持在 3%。",
+      scenarioEN: "Assume that the annual general inflation rate remains steady at 3% per year.",
+      parts: [
+        {
+          key: "19a",
+          qZH: "(a) 一籃日常雜貨目前的售價為 $500。求 2 年後該籃雜貨的預期售價 (以 \\$ 為單位，答案準確至最接近的元)。",
+          qEN: "(a) A basket of groceries currently costs $500. Find its expected cost after 2 years (in \\$, correct to the nearest dollar).",
+          stepsZH: "2 年後售價 = $\$500 \\times (1 + 3\\%)^2 = \\$500 \\times 1.0609 = \\$530.45 \\approx \\$530$",
+          stepsEN: "$\\text{Cost after 2 years} = \\$500 \\times (1.03)^2 = \\$530.45 \\approx \\$530$"
+        },
+        {
+          key: "19b",
+          qZH: "(b) 若家明的月薪為 $20,000，且在該 2 年期間他的月薪總共獲調升了 5%，求他調升後的新月薪 (以 \\$ 為單位)。",
+          qEN: "(b) If Kelvin's monthly salary of $20,000 is increased by 5% over the same 2-year period, find his new salary (in \\$).",
+          stepsZH: "新月薪 = $\$20,000 \\times (1 + 5\\%) = \\$21,000$",
+          stepsEN: "$\\text{New salary} = \\$20,000 \\times 1.05 = \\$21,000$"
+        },
+        {
+          key: "19c",
+          qZH: "(c) 若在第 3 年，該年的通脹率上升至 4%，求該籃雜貨在第 3 年後的售價 (以原本的 $500 計算，答案準確至最接近的元)。",
+          qEN: "(c) If the inflation rate rises to 4% in the 3rd year, find the cost of the basket after 3 years from its initial $500 (in \\$, correct to the nearest dollar).",
+          stepsZH: "第 3 年後售價 = $\$530.45 \\times (1 + 4\\%) = \\$530.45 \\times 1.04 = \\$551.67 \\approx \\$552$",
+          stepsEN: "$\\text{Cost after 3 years} = \\$530.45 \\times 1.04 = \\$551.67 \\approx \\$552$"
+        }
+      ]
+    },
+    {
+      id: "20",
+      type: "structural",
+      scenarioZH: "一間書店以每本 $80 的成本購入了 200 本暢銷小說。",
+      scenarioEN: "A bookstore purchased 200 copies of a bestseller novel at a cost of $80 each.",
+      parts: [
+        {
+          key: "20a",
+          qZH: "(a) 求該 200 本小說的總成本 (以 \\$ 為單位)。",
+          qEN: "(a) Find the total cost of all 200 copies (in \\$).",
+          stepsZH: "總成本 = $200 \\times \\$80 = \\$16,000$",
+          stepsEN: "$\\text{Total cost} = 200 \\times \\$80 = \\$16,000$"
+        },
+        {
+          key: "20b",
+          qZH: "(b) 在新書上市首週，書店以標價每本 $140 售出了 120 本小說。求首週售出這 120 本小說的總收入 (以 \\$ 為單位)。",
+          qEN: "(b) In the first week, 120 copies were sold at the marked price of $140 each. Find the total revenue from these 120 copies (in \\$).",
+          stepsZH: "首週總收入 = $120 \\times \\$140 = \\$16,800$",
+          stepsEN: "$\\text{First week revenue} = 120 \\times \\$140 = \\$16,800$"
+        },
+        {
+          key: "20c",
+          qZH: "(c) 其後在清貨大減價中，其餘 80 本小說以半價 (即標價五折，每本 $70) 全部售出。求售出全部 200 本小說後書店的總純利 (以 \\$ 為單位)。",
+          qEN: "(c) In a clearance sale, the remaining 80 copies were all sold at a 50% discount off the marked price ($70 each). Find the total net profit earned from all 200 copies (in \\$).",
+          stepsZH: "清貨收入 = $80 \\times \\$70 = \\$5,600$。<br>總收入 = $\$16,800 + \\$5,600 = \\$22,400$。<br>總純利 = $\$22,400 - \\$16,000 = \\$6,400$",
+          stepsEN: "Clearance revenue = $80 \\times \\$70 = \\$5,600$.<br>Total revenue = $\$22,400$.<br>$\\text{Total net profit} = \\$22,400 - \\$16,000 = \\$6,400$"
+        }
+      ]
+    }
+  ];
+
+  // Initialize KaTeX Renderer
+  function initKaTeX() {
+    renderMath();
+  }
+
+  function renderMath() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  // Language & Mode Selectors
+  function changeLanguage(lang) {
+    currentLang = lang;
+    updateStaticTexts();
+    renderQuestions();
+    updateTimerDisplay();
+    updateProgressDisplay();
+  }
+
+  function changeMode(mode) {
+    currentMode = mode;
+  }
+
+  function updateStaticTexts() {
+    const t = translations[currentLang];
+    document.getElementById('app-title').textContent = t.appTitle;
+    document.getElementById('app-topic').textContent = t.appTopic;
+    document.getElementById('label-lang').textContent = t.labelLang;
+    document.getElementById('label-mode').textContent = t.labelMode;
+    document.getElementById('start-btn').textContent = t.startBtn;
+    document.getElementById('progress-label').textContent = t.progressLabel;
+    document.getElementById('submit-quiz-btn').textContent = t.submitQuizBtn;
+    document.getElementById('finish-btn').textContent = t.finishBtn;
+    document.getElementById('restart-btn').textContent = t.restartBtn;
+  }
+
+  // Render Questions Dynamically
+  function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    const isZh = (currentLang === 'zh');
+    const t = translations[currentLang];
+    let html = '';
+
+    questionsData.forEach((q) => {
+      if (q.type === 'short') {
+        const text = isZh ? q.qZH : q.qEN;
+        const steps = isZh ? q.stepsZH : q.stepsEN;
+        html += `
+          <div class="question-card" id="card${q.id}">
+            <div class="question-title">${q.id}. ${text}</div>
+            <div class="input-row">
+              <input type="text" class="answer-input" id="ans${q.id}" placeholder="${t.inputPlaceholder}" autocomplete="off">
+              <button class="check-btn" id="btn${q.id}" onclick="submitIndividual('${q.id}')">${t.submitSingleBtn}</button>
+            </div>
+            <div id="feedback${q.id}" class="feedback"></div>
+            <div id="steps${q.id}" class="steps">
+              <strong>${isZh ? '解題步驟：' : 'Steps:'}</strong><br>${steps}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'structural') {
+        const scenario = isZh ? q.scenarioZH : q.scenarioEN;
+        html += `
+          <div class="question-card" id="card${q.id}">
+            <div class="question-title">${q.id}. ${isZh ? '結構式情境題' : 'Structured Application Question'}</div>
+            <div class="scenario-header">${scenario}</div>
+        `;
+
+        q.parts.forEach((p) => {
+          const pText = isZh ? p.qZH : p.qEN;
+          const pSteps = isZh ? p.stepsZH : p.stepsEN;
+          html += `
+            <div class="subpart-card" id="card${p.key}">
+              <div class="subpart-title">${pText}</div>
+              <div class="input-row">
+                <input type="text" class="answer-input" id="ans${p.key}" placeholder="${t.inputPlaceholder}" autocomplete="off">
+                <button class="check-btn" id="btn${p.key}" onclick="submitIndividual('${p.key}')">${t.submitSingleBtn}</button>
+              </div>
+              <div id="feedback${p.key}" class="feedback"></div>
+              <div id="steps${p.key}" class="steps">
+                <strong>${isZh ? '解題步驟：' : 'Steps:'}</strong><br>${pSteps}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      }
+    });
+
+    container.innerHTML = html;
+    applyModeDisplay();
+    setTimeout(renderMath, 20);
+  }
+
+  // Adjust interface per mode (Show/Hide Individual Submit Buttons)
+  function applyModeDisplay() {
+    const isExercise = (currentMode === 'exercise');
+    document.querySelectorAll('.check-btn').forEach(btn => {
+      btn.style.display = isExercise ? 'inline-block' : 'none';
+    });
+    document.getElementById('quiz-submit-box').style.display = isExercise ? 'none' : 'block';
+    document.getElementById('exercise-submit-box').style.display = isExercise ? 'block' : 'none';
+  }
+
+  // Answer Match Logic (Handles commas, dollar signs, spaces, decimals)
+  function isAnswerCorrect(studentInput, correctKey) {
+    if (!studentInput) return false;
+    const cleanStudent = studentInput.replace(/[\$,\s%]/g, '');
+    const cleanCorrect = correctKey.replace(/[\$,\s%]/g, '');
+    if (cleanStudent === cleanCorrect) return true;
+    
+    const numStudent = parseFloat(cleanStudent);
+    const numCorrect = parseFloat(cleanCorrect);
+    if (!isNaN(numStudent) && !isNaN(numCorrect)) {
+      return Math.abs(numStudent - numCorrect) < 0.001;
+    }
+    return false;
+  }
+
+  // Timer Control
+  function startQuiz() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+
+    if (timerInterval) clearInterval(timerInterval);
+    secondsElapsed = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      updateTimerDisplay();
+    }, 1000);
+
+    applyModeDisplay();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateTimerDisplay() {
+    const t = translations[currentLang];
+    document.getElementById('timer-display').textContent = `${t.timeLabel}: ${secondsElapsed}${t.secLabel}`;
+  }
+
+  function updateProgressDisplay() {
+    document.getElementById('progress-text').textContent = `${answeredSet.size} / ${totalScorables}`;
+  }
+
+  // Exercise Mode: Individual Question Submit
+  function submitIndividual(key) {
+    const inputEl = document.getElementById(`ans${key}`);
+    const btnEl = document.getElementById(`btn${key}`);
+    const feedbackEl = document.getElementById(`feedback${key}`);
+    const stepsEl = document.getElementById(`steps${key}`);
+    const userInput = inputEl.value.trim();
+    const correctVal = quizAnswers[key];
+    const t = translations[currentLang];
+
+    if (!userInput) {
+      alert(currentLang === 'zh' ? '請先輸入答案！' : 'Please enter an answer!');
+      return;
+    }
+
+    inputEl.disabled = true;
+    if (btnEl) btnEl.disabled = true;
+    answeredSet.add(key);
+
+    const isCorrect = isAnswerCorrect(userInput, correctVal);
+    if (isCorrect) {
+      score++;
+      feedbackEl.textContent = t.correctText;
+      feedbackEl.className = 'feedback correct';
+    } else {
+      feedbackEl.textContent = `${t.incorrectText}${correctVal}`;
+      feedbackEl.className = 'feedback incorrect';
+    }
+
+    stepsEl.style.display = 'block';
+    updateProgressDisplay();
+    renderMath();
+
+    if (answeredSet.size === totalScorables) {
+      document.getElementById('finish-btn').disabled = false;
+    }
+  }
+
+  // Quiz Mode: Bulk Submission
+  function submitQuiz() {
+    clearInterval(timerInterval);
+    score = 0;
+    answeredSet.clear();
+    const t = translations[currentLang];
+
+    scorableIds.forEach(key => {
+      const inputEl = document.getElementById(`ans${key}`);
+      const feedbackEl = document.getElementById(`feedback${key}`);
+      const stepsEl = document.getElementById(`steps${key}`);
+      const btnEl = document.getElementById(`btn${key}`);
+      const userInput = inputEl.value.trim();
+      const correctVal = quizAnswers[key];
+
+      inputEl.disabled = true;
+      if (btnEl) btnEl.disabled = true;
+      if (userInput) answeredSet.add(key);
+
+      const isCorrect = isAnswerCorrect(userInput, correctVal);
+      if (isCorrect) {
+        score++;
+        feedbackEl.textContent = t.correctText;
+        feedbackEl.className = 'feedback correct';
+      } else {
+        feedbackEl.textContent = `${t.incorrectText}${correctVal}`;
+        feedbackEl.className = 'feedback incorrect';
+      }
+
+      stepsEl.style.display = 'block';
+    });
+
+    document.getElementById('submit-quiz-btn').disabled = true;
+    updateProgressDisplay();
+    renderMath();
+    displayScoreBanner();
+  }
+
+  // Finish Exercise Mode
+  function finishExercise() {
+    clearInterval(timerInterval);
+    displayScoreBanner();
+  }
+
+  // Standardized Grading Matrix Evaluation
+  function displayScoreBanner() {
+    const banner = document.getElementById('score-banner');
+    const titleEl = document.getElementById('grade-title');
+    const textEl = document.getElementById('score-text');
+    const t = translations[currentLang];
+
+    const percentage = Math.round((score / totalScorables) * 100);
+    let gradeKey = "";
+    let bannerClass = "";
+
+    if (percentage === 100) {
+      gradeKey = t.grades.good;
+      bannerClass = "grade-good";
+    } else if (percentage >= 75) {
+      gradeKey = t.grades.nice;
+      bannerClass = "grade-nice";
+    } else if (percentage >= 40) {
+      gradeKey = t.grades.ok;
+      bannerClass = "grade-ok";
+    } else {
+      gradeKey = t.grades.tryAgain;
+      bannerClass = "grade-tryagain";
+    }
+
+    banner.className = bannerClass;
+    titleEl.textContent = gradeKey;
+    textEl.textContent = t.scoreText
+      .replace('{score}', score)
+      .replace('{total}', totalScorables)
+      .replace('{pct}', percentage)
+      .replace('{time}', secondsElapsed);
+
+    banner.style.display = 'block';
+    banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Complete Reset & Retake
+  function resetQuiz() {
+    if (timerInterval) clearInterval(timerInterval);
+    score = 0;
+    secondsElapsed = 0;
+    answeredSet.clear();
+
+    scorableIds.forEach(key => {
+      const inputEl = document.getElementById(`ans${key}`);
+      const btnEl = document.getElementById(`btn${key}`);
+      const feedbackEl = document.getElementById(`feedback${key}`);
+      const stepsEl = document.getElementById(`steps${key}`);
+
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.disabled = false;
+      }
+      if (btnEl) btnEl.disabled = false;
+      if (feedbackEl) {
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'feedback';
+      }
+      if (stepsEl) {
+        stepsEl.style.display = 'none';
+      }
+    });
+
+    document.getElementById('submit-quiz-btn').disabled = false;
+    document.getElementById('finish-btn').disabled = true;
+    document.getElementById('score-banner').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+
+    updateTimerDisplay();
+    updateProgressDisplay();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initial Load
+  window.addEventListener('DOMContentLoaded', () => {
+    updateStaticTexts();
+    renderQuestions();
+    updateProgressDisplay();
+  });
+</script>
+</body>
+</html>
